@@ -1751,12 +1751,13 @@ body {
    로고 아래, 연락처 정보(.info) 위에 독립된 줄로 둔다. 정렬은 푸터 텍스트 정렬을 따른다
    (1440 초과: 왼쪽 / 1440 이하: 가운데) — 이미지를 inline-block 으로 두어 text-align 을 탄다.
    표시마크 이미지는 세로형(마크 + 신고번호 박스)이라 폭을 고정(PC 180px / 모바일 160px)하고 높이는 비율에 맡긴다.
-   신고번호가 읽히도록 모바일에서도 160px 아래로 줄이지 않는다. */
+   신고번호가 읽히도록 모바일에서도 160px 아래로 줄이지 않는다. 단 여러 장(최대 3장)은 한 줄에 두고, 칸이 모자라면 매퍼가 장마다 max-width 를 나눠 함께 줄인다. */
 /* .info 는 위 여백(45px)이 있어 이미지 줄 아래가 벌어지므로 그만큼 당겨 로고 쪽 간격(50px)과 맞춘다.
    숨김(display: none)일 때는 여백도 사라져 기존 푸터와 같다. */
 .footer .ruralStayMarkWrap {
   margin-bottom: -20px;
   line-height: 0;
+  font-size: 0; /* inline-block 이미지 사이 줄바꿈 공백을 없애 3장이 한 줄에 맞게 한다 */
 }
 .footer .ruralStayMark {
   display: inline-block;

@@ -173,6 +173,35 @@ var IndexMapper = {
     if (el && name) {
       el.textContent = name;
     }
+    this.fitHeroTitle();
+  },
+
+  // 펜션명 한 줄 맞춤 — CSS(white-space:nowrap) 기본 크기로 화면 폭(좌우 여백 16px)을 넘으면
+  // 넘지 않을 때까지 1px 씩 줄인다 (최소 12px). 화면 폭이 바뀌면 다시 맞춘다.
+  fitHeroTitle: function() {
+    var el = document.querySelector('.con0 .tx1');
+    if (!el || !el.parentElement) return;
+    el.style.fontSize = '';
+    var max = el.parentElement.clientWidth - 32;
+    if (max <= 0) return;
+    var size = parseFloat(window.getComputedStyle(el).fontSize) || 20;
+    while (el.scrollWidth > max && size > 12) {
+      size -= 1;
+      el.style.fontSize = size + 'px';
+    }
+    if (!this._heroTitleResizeBound) {
+      this._heroTitleResizeBound = true;
+      var self = this;
+      var timer = null;
+      window.addEventListener('resize', function() {
+        clearTimeout(timer);
+        timer = setTimeout(function() { self.fitHeroTitle(); }, 100);
+      });
+      // 웹폰트가 늦게 붙으면 글자 폭이 바뀐다
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(function() { self.fitHeroTitle(); });
+      }
+    }
   },
 
   // CON1: 핵심메시지 (signature 블록: 타이틀 + 이미지)

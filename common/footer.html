@@ -3,9 +3,11 @@
         <a href="index.html" class="logo">
             <img alt="" data-footer-logo>
         </a>
-        <!-- data-* 속성 : data-footer-rural-stay-mark-wrap (customFields.footer.ruralStayMark 가 있을 때만 노출, 기본 숨김)
+        <!-- data-* 속성 : data-footer-rural-stay-mark-wrap (customFields.footer.ruralStayMarks 또는 기존 ruralStayMark 가 있을 때만 노출, 기본 숨김)
              data-footer-rural-stay-mark : 농어촌민박사업자 이미지 (표시마크 + 신고번호, alt = description) -->
         <div class="ruralStayMarkWrap" data-footer-rural-stay-mark-wrap style="display: none">
+            <img class="ruralStayMark" src="" alt="농어촌민박사업자" data-footer-rural-stay-mark>
+            <img class="ruralStayMark" src="" alt="농어촌민박사업자" data-footer-rural-stay-mark>
             <img class="ruralStayMark" src="" alt="농어촌민박사업자" data-footer-rural-stay-mark>
         </div>
         <div class="info">
@@ -28,6 +30,7 @@
         </div>
         <div class="bottom">
             <!-- 개인정보처리방침 : 정적 링크 유지 (트립일레븐 공통 약관 페이지) -->
+            <a href="#" class="privacy" target="_blank" rel="noopener noreferrer" data-calendar-wrap data-calendar-link style="display: none">실시간 달력</a>
             <a href="http://design.trip11.net/privacy/privacy_policy.html" class="privacy" target="_blank">개인정보처리방침</a>
             <!-- copyright : property.tripProviderName 으로 치환 (data-copyright), 값이 없으면 아래 문구 유지 -->
             <span class="copy" data-copyright="COPYRIGHT©{provider}. ALL RIGHTS RESERVED.">COPYRIGHT©트립일레븐. ALL RIGHTS RESERVED.</span>

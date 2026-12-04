@@ -102,7 +102,9 @@
     }
 
     #snb_wrap ul{
-        text-align: left;
+        /* 모바일 객실 탭(room_lnb)은 가운데 정렬 — 탭이 화면보다 길어 가로 스크롤이 생기면
+           브라우저가 넘치는 줄은 왼쪽부터 놓아 첫 탭이 잘리지 않는다 */
+        text-align: center;
         max-width: 100%;
         margin: 0;
         padding: 0 15px;
