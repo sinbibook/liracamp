@@ -16,6 +16,9 @@
   color: #fff;
   font-family: var(--font-ko-main);
   font-weight: bold;
+  /* 펜션명은 줄바꿈 없이 한 줄로 — left:50% 절대배치라 가용 폭이 화면 절반이라 긴 이름이 두 줄로 꺾였다.
+     화면보다 길면 index-mapper fitHeroTitle 이 글자 크기를 줄여 맞춘다 */
+  white-space: nowrap;
 }
 @media (max-width: 1440px) {
   .con0 .tx1 {
