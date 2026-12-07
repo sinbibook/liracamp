@@ -94,6 +94,10 @@ var ReservationMapper = {
     var contentEl = con13.querySelector('.tx2');
     if (contentEl) {
       var usageContent = (data && data.property && data.property.usageGuide) || '';
+      // ⚠️ usageGuide 뒤에 붙는 채널 문구 블록은 걷어낸다 (base-mapper BaseMapper.stripChannelBlocks)
+      if (typeof BaseMapper !== 'undefined' && typeof BaseMapper.stripChannelBlocks === 'function') {
+        usageContent = BaseMapper.stripChannelBlocks(usageContent) || '';
+      }
 
       if (usageContent) {
         contentEl.innerHTML = usageContent
