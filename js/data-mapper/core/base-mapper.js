@@ -2,6 +2,30 @@
 // 기존엔 각 페이지 매퍼에 updateMetaTags가 중복 정의돼 있었으나 이곳으로 통일.
 (function (global) {
   var BaseMapper = {
+    // 이용안내에서 채널 전용 블록 걷어내기
+    //
+    // 어드민은 블록정보 탭의 켜진 블록을 `[블록명]\n내용` 으로 이어 붙여 `property.usageGuide` 를 만든다.
+    // 2026-12-04 에 생긴 Trip 채널 문구 블록 4개(info_intro 소개 · info_resv 예약안내 ·
+    // info_traffic 교통정보 · info_etc_airbnb 시설안내(에어비앤비))도 어드민이 채널 전용으로
+    // 빼지 않아 이용안내 뒤에 붙는다(sinbibook-admin#1778 · #1781 로 수정). 내용이 앞 블록
+    // (입퇴실 · 인원추가 · 바베큐 · 애견)을 되풀이해 홈페이지 이용안내가 중복으로 보였다(2026-12-07).
+    // ⚠️ 블록 머리(`[블록명]`)는 첫 줄이거나 빈 줄 바로 다음 줄이다 — 블록 안 소제목은 머리로 보지 않는다.
+    stripChannelBlocks: function (value) {
+      if (value === null || value === undefined) return value;
+      var titles = ['소개', '예약안내', '교통정보', '시설안내(에어비앤비)'];
+      var lines = String(value).replace(/\r\n?/g, '\n').split('\n');
+      var out = [];
+      var skipping = false;
+      for (var i = 0; i < lines.length; i++) {
+        var m = /^\[(.+)\]$/.exec(lines[i].trim());
+        if (m && (i === 0 || lines[i - 1].trim() === '')) {
+          skipping = titles.indexOf(m[1].trim()) !== -1;
+        }
+        if (!skipping) out.push(lines[i]);
+      }
+      return out.join('\n').replace(/\n{3,}/g, '\n\n').trim();
+    },
+
     // realtimeBookingId 는 "실시간예약링크" 같은 플레이스홀더/설명 문구가 그대로
     // 들어올 수 있다. 그걸 href 로 쓰면 상대경로로 해석돼 404 페이지가 열리므로,
     // 실제 URL 로 보일 때만 링크로 취급하고 그 외에는 '#!'(비활성) 로 처리한다.
